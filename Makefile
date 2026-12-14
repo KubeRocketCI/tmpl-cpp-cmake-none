@@ -1,5 +1,5 @@
 CC = g++
-CFLAGS = -std=c++11 -Iinclude -MMD -MP
+CFLAGS = -std=c++17 -Iinclude -MMD -MP
 LDFLAGS = -Llib -lmicrohttpd
 
 SRC_DIR = src
@@ -16,7 +16,7 @@ TEST_OBJ_FILES := $(filter-out $(BUILD_DIR)/main.o, $(TEST_OBJ_FILES))
 EXEC = $(BUILD_DIR)/app
 TEST_EXEC = $(BUILD_DIR)/test_app
 
-# Включаем зависимости
+# Include generated dependency files
 -include $(OBJ_FILES:.o=.d)
 -include $(TEST_OBJ_FILES:.o=.d)
 
